@@ -25,6 +25,13 @@ public class BookRepository {
         return booksList.stream().filter(book -> book.id() == id).findFirst();
     }
 
+    public List<Book> findByTitleAuthor(String title, String author) {
+        return  booksList.stream()
+                .filter(book -> book.author().equals(author))
+                .filter(book -> book.title().equals(title))
+                .toList();
+    }
+
     public Optional<Book> update(Book updatedBook) {
         for (int i = 0; i <  booksList.size(); i++) {
             if (booksList.get(i).id() == updatedBook.id()) {
@@ -50,6 +57,5 @@ public class BookRepository {
     public int count() {
         return booksList.size();
     }
-
 
 }
