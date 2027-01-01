@@ -26,7 +26,7 @@ public class BookRepository {
     }
 
     public List<Book> findByTitleAuthor(String title, String author) {
-        return  booksList.stream()
+        return booksList.stream()
                 .filter(book -> book.author().equals(author))
                 .filter(book -> book.title().equals(title))
                 .toList();
